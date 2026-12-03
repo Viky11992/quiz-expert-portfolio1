@@ -86,7 +86,7 @@ export function QuoteCalculator() {
   };
 
   return (
-    <section id="calculator" className="relative py-24 px-4 sm:px-6 z-10">
+    <section id="calculator" className="relative py-16 sm:py-24 px-4 sm:px-6 z-10">
       <div className="max-w-5xl mx-auto">
         
         {/* Header */}

@@ -256,7 +256,7 @@ export function QuizBotTerminal({
   return (
     <div
       id="quizbot"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[95vw] sm:w-[460px] h-[600px] max-h-[85vh] flex flex-col rounded-3xl bg-zinc-950/95 border border-cyan-500/40 shadow-2xl shadow-cyan-950/80 backdrop-blur-2xl overflow-hidden animate-fadeIn"
+      className="fixed inset-2 sm:inset-auto sm:bottom-6 sm:right-6 z-50 sm:w-[460px] sm:h-[600px] sm:max-h-[85dvh] flex flex-col rounded-2xl sm:rounded-3xl bg-zinc-950/95 border border-cyan-500/40 shadow-2xl shadow-cyan-950/80 backdrop-blur-2xl overflow-hidden animate-fadeIn pb-safe"
     >
       {/* Terminal Cyber Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-zinc-900/90 border-b border-zinc-800">

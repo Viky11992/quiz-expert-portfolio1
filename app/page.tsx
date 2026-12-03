@@ -28,16 +28,25 @@ export default function Home() {
   useEffect(() => {
     const updateNavbarVisibility = () => {
       const officeHeight = officeRef.current?.offsetHeight ?? 0;
-      setShowNavbar(officeHeight > 0 && window.scrollY >= officeHeight);
+      setShowNavbar(officeHeight > 0 && window.scrollY >= officeHeight * 0.88);
     };
 
     updateNavbarVisibility();
     window.addEventListener('scroll', updateNavbarVisibility, { passive: true });
     window.addEventListener('resize', updateNavbarVisibility);
 
+    const observer =
+      typeof ResizeObserver !== 'undefined' && officeRef.current
+        ? new ResizeObserver(updateNavbarVisibility)
+        : null;
+    if (observer && officeRef.current) {
+      observer.observe(officeRef.current);
+    }
+
     return () => {
       window.removeEventListener('scroll', updateNavbarVisibility);
       window.removeEventListener('resize', updateNavbarVisibility);
+      observer?.disconnect();
     };
   }, []);
 
@@ -69,9 +78,9 @@ export default function Home() {
       />
 
       {/* ========================================================================= */}
-      {/* 1. THE 3D VIRTUAL AGENCY OFFICE HERO STAGE (100vh - 100% Unobscured View) */}
+      {/* 1. THE 3D VIRTUAL AGENCY OFFICE HERO STAGE (100dvh - Unobscured View)     */}
       {/* ========================================================================= */}
-      <section ref={officeRef} className="relative h-screen w-full overflow-hidden">
+      <section ref={officeRef} className="relative h-[100dvh] min-h-[500px] w-full overflow-hidden">
         
         {/* Full-Screen 3D Office Canvas */}
         <OfficeContainer
@@ -108,17 +117,17 @@ export default function Home() {
       <div id="agency-overview" className="relative z-10 bg-[#070a13] border-t border-zinc-800">
         
         {/* Agency Summary & Stats Bar */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-3xl bg-zinc-950/80 border border-zinc-800 shadow-2xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-6 sm:pb-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-zinc-950/80 border border-zinc-800 shadow-2xl">
             {BRAND.stats.map((stat, idx) => (
               <div
                 key={idx}
-                className="flex flex-col border-l-2 border-cyan-500/40 pl-4 py-1"
+                className="flex flex-col border-l-2 border-cyan-500/40 pl-3 sm:pl-4 py-1"
               >
-                <span className="font-mono font-black text-2xl sm:text-3xl text-white">
+                <span className="font-mono font-black text-xl sm:text-3xl text-white">
                   {stat.value}
                 </span>
-                <span className="text-xs text-zinc-400 font-mono mt-1">
+                <span className="text-[11px] sm:text-xs text-zinc-400 font-mono mt-1">
                   {stat.label}
                 </span>
               </div>

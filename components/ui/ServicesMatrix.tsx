@@ -43,11 +43,11 @@ export function ServicesMatrix({
   });
 
   return (
-    <section id="services" className="relative py-24 px-4 sm:px-6 bg-gradient-to-b from-transparent via-black/80 to-black z-10">
+    <section id="services" className="relative py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-transparent via-black/80 to-black z-10">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950/60 border border-indigo-500/30 text-indigo-300 text-xs font-mono uppercase tracking-wider mb-3">
               <span>Quiz Expert Service Matrix</span>
@@ -61,7 +61,7 @@ export function ServicesMatrix({
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-2 p-1.5 rounded-xl bg-zinc-900/90 border border-zinc-800 backdrop-blur-md">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-xl bg-zinc-900/90 border border-zinc-800 backdrop-blur-md self-start md:self-auto">
             {(
               [
                 { label: 'All Services', val: 'all' },

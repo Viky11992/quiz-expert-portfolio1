@@ -10,8 +10,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-zinc-900 bg-black py-12 px-4 sm:px-6 z-10 text-xs font-mono text-zinc-500">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="relative border-t border-zinc-900 bg-black py-10 sm:py-12 px-4 sm:px-6 z-10 text-xs font-mono text-zinc-500 pb-safe">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 text-center md:text-left">
         
         {/* Brand identity */}
         <div className="flex flex-col items-center md:items-start gap-1">

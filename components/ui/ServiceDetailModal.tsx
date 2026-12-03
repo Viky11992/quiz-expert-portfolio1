@@ -37,8 +37,8 @@ export function ServiceDetailModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-2xl rounded-3xl bg-zinc-950 border border-cyan-500/30 p-6 sm:p-8 shadow-2xl shadow-cyan-950/60 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+      <div className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-zinc-950 border border-cyan-500/30 p-5 sm:p-8 shadow-2xl shadow-cyan-950/60">
         
         {/* Glow ambient background element */}
         <div

@@ -45,10 +45,14 @@ export function StationDrawer({
   };
 
   return (
-    <aside className="fixed top-20 right-4 sm:right-6 bottom-6 z-40 w-[92vw] sm:w-[440px] flex flex-col rounded-3xl bg-zinc-950/98 border border-cyan-500/40 shadow-2xl shadow-black backdrop-blur-2xl overflow-hidden animate-fadeIn">
-      
+    <aside className="fixed inset-x-0 bottom-0 h-[56dvh] max-h-[82dvh] md:inset-x-auto md:top-20 md:right-6 md:bottom-6 md:h-auto md:max-h-none md:w-[390px] lg:w-[440px] z-40 flex flex-col rounded-t-3xl md:rounded-3xl bg-zinc-950/98 border-t md:border border-cyan-500/40 shadow-2xl shadow-black backdrop-blur-2xl overflow-hidden animate-fadeIn pb-safe">
+      {/* Mobile Bottom-Sheet Drag Indicator */}
+      <div className="md:hidden flex justify-center pt-2.5 pb-1 bg-zinc-900/60">
+        <div className="w-10 h-1 rounded-full bg-zinc-700" />
+      </div>
+
       {/* Top Header Bar */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-800 bg-zinc-900/60">
+      <div className="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 border-b border-zinc-800 bg-zinc-900/60">
         <button
           onClick={() => {
             sound.playClick();

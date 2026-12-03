@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Volume2, VolumeX, Terminal, Sparkles, Menu, X, ArrowUpRight } from 'lucide-react';
 import { sound } from '@/lib/audio';
 
@@ -13,6 +13,21 @@ interface NavbarProps {
 export function Navbar({ isVisible, onOpenChat, onOpenQuote }: NavbarProps) {
   const [isMuted, setIsMuted] = useState(!sound.enabled);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   const toggleSound = () => {
     const enabled = sound.toggleMute();
@@ -31,13 +46,13 @@ export function Navbar({ isVisible, onOpenChat, onOpenQuote }: NavbarProps) {
     <header
       aria-hidden={!isVisible}
       inert={!isVisible}
-      className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-4 transition-all duration-500 ease-out ${
+      className={`fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 py-3 sm:py-4 pt-safe transition-all duration-500 ease-out ${
         isVisible
           ? 'translate-y-0 opacity-100'
           : '-translate-y-6 opacity-0 pointer-events-none'
       }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-2.5 rounded-2xl bg-black/70 backdrop-blur-xl border border-cyan-500/20 shadow-2xl shadow-cyan-950/40">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-black/70 backdrop-blur-xl border border-cyan-500/20 shadow-2xl shadow-cyan-950/40">
         
         {/* Brand Identity */}
         <a
@@ -84,7 +99,7 @@ export function Navbar({ isVisible, onOpenChat, onOpenQuote }: NavbarProps) {
         </nav>
 
         {/* Right Action Icons & CTA */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {/* Audio Synth Toggle */}
           <button
             onClick={toggleSound}
@@ -113,11 +128,12 @@ export function Navbar({ isVisible, onOpenChat, onOpenQuote }: NavbarProps) {
               sound.playClick();
               onOpenQuote();
             }}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-medium text-xs tracking-wide shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-medium text-xs tracking-wide shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all"
             onMouseEnter={() => sound.playHover()}
           >
-            <Sparkles className="w-3.5 h-3.5 text-cyan-200" />
-            <span>Instant Quote</span>
+            <Sparkles className="w-3.5 h-3.5 text-cyan-200 shrink-0" />
+            <span className="hidden min-[380px]:inline">Instant Quote</span>
+            <span className="min-[380px]:hidden">Quote</span>
           </button>
 
           {/* Mobile Hamburger Menu Toggle */}

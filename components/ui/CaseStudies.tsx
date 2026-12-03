@@ -6,11 +6,11 @@ import { Trophy, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 export function CaseStudies() {
   return (
-    <section id="case-studies" className="relative py-24 px-4 sm:px-6 z-10 bg-black/60">
+    <section id="case-studies" className="relative py-16 sm:py-24 px-4 sm:px-6 z-10 bg-black/60">
       <div className="max-w-7xl mx-auto">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs font-mono uppercase tracking-wider mb-3">
             <Trophy className="w-3.5 h-3.5" />
             <span>Demonstrated Impact</span>
@@ -33,7 +33,7 @@ export function CaseStudies() {
             >
               <div>
                 {/* Category & Client Header */}
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider bg-zinc-900 border border-zinc-800 text-cyan-400">
                     {study.categoryLabel}
                   </span>
