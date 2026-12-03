@@ -11,6 +11,7 @@ import { CaseStudies } from '@/components/ui/CaseStudies';
 import { ContactSection } from '@/components/ui/ContactSection';
 import { Footer } from '@/components/ui/Footer';
 import { ServiceDetailModal } from '@/components/ui/ServiceDetailModal';
+import { StationDrawer } from '@/components/ui/StationDrawer';
 import { QuizBotTerminal } from '@/components/ui/QuizBotTerminal';
 import { ServiceItem } from '@/lib/types';
 import { SERVICES, BRAND } from '@/lib/data';
@@ -90,6 +91,14 @@ export default function Home() {
         <OfficeHUD
           activeStation={activeStation}
           onSelectStation={handleSelectStation}
+        />
+
+        {/* Selected 3D Workstation Service Details Drawer */}
+        <StationDrawer
+          activeStation={activeStation}
+          onClose={() => handleSelectStation('overview')}
+          onOpenQuote={handleScrollToQuote}
+          onOpenChatWithTopic={(topic) => handleOpenChat(topic)}
         />
       </section>
 
